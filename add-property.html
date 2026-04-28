@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wanderlust — Add Property</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="toast"></div>
+<header>
+    <div class="nav-wrap">
+
+      <a class="logo" href="index.html">Wanderlust</a>
+
+      <nav>
+        <a class="nav-btn" href="index.html">Home</a>
+        <a class="nav-btn" href="index.html">Stays</a>
+        <a class="nav-btn hidden" id="nav-my-props" href="my-properties.html">My Properties</a>
+      </nav>
+
+      <div class="nav-right">
+        <a class="btn outline small" id="btn-login"  href="login.html">Login</a>
+        <a class="btn red    small"  id="btn-signup" href="login.html">Sign Up</a>
+
+        <button class="user-chip hidden" id="user-chip" onclick="toggleDropdown()">
+          <div class="avatar" id="avatar-letter">U</div>
+          <span id="user-name-chip">User</span>
+          <span>&#9662;</span>
+        </button>
+
+        <a class="btn red small hidden" id="btn-add-prop" href="add-property.html">
+          + List Property
+        </a>
+      </div>
+    </div>
+
+    
+    <div class="dropdown hidden" id="user-dropdown">
+      <p id="dropdown-email" class="drop-email"></p>
+      <a class="drop-btn" href="my-properties.html">&#x1F4CB; My Properties</a>
+      <a class="drop-btn" href="add-property.html">&#x1F3E0; Add Property</a>
+      <button class="drop-btn danger" onclick="doLogout()">&#x1F6AA; Logout</button>
+    </div>
+  </header>
+
+
+  
+  <main>
+    <div class="form-page">
+
+     
+      <h2 id="form-heading">Add Property</h2>
+      <p  id="form-subtext" class="subtitle">
+        Fill in the details below to list your property.
+      </p>
+
+      <div class="form-card">
+
+       
+        <p class="section-label">Basic Information</p>
+
+        <div class="field">
+          <label>Property Title *</label>
+          <input type="text" id="p-title"
+                 placeholder="e.g. Cozy Beach Villa in Goa" />
+        </div>
+
+        <div class="two-col">
+
+          <div class="field">
+            <label>Category *</label>
+            <select id="p-cat">
+              <option value="">-- Select Category --</option>
+              <option value="Rooms">Rooms</option>
+              <option value="Villas">Villas</option>
+              <option value="Farmhouse">Farmhouse</option>
+              <option value="Beach">Beach</option>
+              <option value="Mountain">Mountain</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Price per Night (&#8377;) *</label>
+            <input type="number" id="p-price"
+                   placeholder="e.g. 2500" min="1" />
+          </div>
+
+        </div>
+
+        <div class="field">
+          <label>Location *</label>
+          <input type="text" id="p-location"
+                 placeholder="e.g. Goa, India" />
+        </div>
+
+
+        
+        <p class="section-label">More Details</p>
+
+        <div class="two-col">
+
+          <div class="field">
+            <label>Maximum Guests</label>
+            <input type="number" id="p-guests"
+                   placeholder="e.g. 4" min="1" />
+          </div>
+
+          <div class="field">
+            <label>Amenities</label>
+            <input type="text" id="p-amenities"
+                   placeholder="WiFi, AC, Pool (comma separated)" />
+          </div>
+
+        </div>
+
+        <div class="field">
+          <label>Description</label>
+          <textarea id="p-desc"
+                    placeholder="Describe your property — what makes it special?">
+          </textarea>
+        </div>
+
+
+      
+        <p class="section-label">Photo</p>
+
+        <div class="field">
+          <label>Image URL <span class="gray-text">(optional — paste any image link)</span></label>
+          <input type="text" id="p-img"
+                 placeholder="https://images.unsplash.com/..." />
+        </div>
+
+
+      
+        <input type="hidden" id="p-edit-id" value="" />
+
+
+       
+        <div style="display:flex; gap:12px; margin-top:8px;">
+
+          <button class="btn red full" onclick="saveProp()">
+            Save Property
+          </button>
+
+          <a class="btn outline full" href="my-properties.html"
+             style="text-align:center;">
+            Cancel
+          </a>
+
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+
+  
+  <footer>
+    <p>&copy; 2025 <strong>Wanderlust</strong> &mdash; Made with &#10084;&#65039; for travellers</p>
+  </footer>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
