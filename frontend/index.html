@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wanderlust — Find Your Perfect Stay</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+ 
+  <div id="toast"></div>
+
+
+ 
+  <div class="overlay" id="detail-overlay">
+    <div class="modal">
+
+      <button class="close-btn" onclick="closeDetail()">&#x2715;</button>
+
+      <img class="modal-img" id="modal-img" src="" alt="Property Photo" />
+
+      <div class="modal-body">
+
+        <h2 id="modal-title"></h2>
+        <p  id="modal-location"  class="meta"></p>
+        <p  id="modal-amenities" class="meta"></p>
+        <p  id="modal-price"     class="modal-price"></p>
+        <p  id="modal-desc"      class="modal-desc"></p>
+
+        <div class="book-box">
+          <h4>&#x1F4C5; Book This Stay</h4>
+
+          <div class="two-col">
+            <div class="field">
+              <label>Check-in Date</label>
+              <input type="date" id="book-in" />
+            </div>
+            <div class="field">
+              <label>Check-out Date</label>
+              <input type="date" id="book-out" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Number of Guests</label>
+            <select id="book-guests">
+              <option value="1">1 Guest</option>
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5">5+ Guests</option>
+            </select>
+          </div>
+
+          <button class="btn red full" onclick="doBooking()">
+            Confirm Booking
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  
+  <header>
+    <div class="nav-wrap">
+
+      <a class="logo" href="index.html">Wanderlust</a>
+
+      <nav>
+        <a class="nav-btn active" href="index.html">Home</a>
+        <a class="nav-btn"        href="#stays-section">Stays</a>
+
+        <a class="nav-btn hidden" id="nav-my-props" href="my-properties.html">
+          My Properties
+        </a>
+        <a class="nav-btn hidden" id="nav-my-bookings" href="my-bookings.html">
+          My Bookings
+        </a>
+      </nav>
+
+      <div class="nav-right">
+
+        <a class="btn outline small" id="btn-login"  href="login.html?mode=login">Login</a>
+        <a class="btn red    small"  id="btn-signup" href="login.html?mode=signup">Sign Up</a>
+
+        <button class="user-chip hidden" id="user-chip" onclick="toggleDropdown()">
+          <div class="avatar" id="avatar-letter">U</div>
+          <span id="user-name-chip">User</span>
+          <span>&#9662;</span>
+        </button>
+
+        <a class="btn red small hidden" id="btn-add-prop" href="add-property.html">
+          + List Property
+        </a>
+
+      </div>
+    </div>
+
+    <div class="dropdown hidden" id="user-dropdown">
+      <p id="dropdown-email" class="drop-email"></p>
+      <a class="drop-btn" href="my-properties.html">&#x1F4CB; My Properties</a>
+      <a class="drop-btn" href="my-bookings.html">&#x1F4C5; My Bookings</a>
+      <a class="drop-btn" href="add-property.html">&#x1F3E0; Add Property</a>
+      <button class="drop-btn danger" onclick="doLogout()">&#x1F6AA; Logout</button>
+    </div>
+  </header>
+
+
+  
+  <main>
+
+    <section class="hero">
+      <div class="hero-text">
+
+        <h1>Find Your <span>Perfect</span> Stay</h1>
+        <p>Anywhere &bull; Anytime &bull; Affordable</p>
+
+        <div class="search-bar">
+
+          <div class="search-field">
+            <label>Location</label>
+            <input type="text" id="search-loc" placeholder="Where to?" />
+          </div>
+
+          <div class="search-field">
+            <label>Check-in</label>
+            <input type="date" id="search-in" />
+          </div>
+
+          <div class="search-field">
+            <label>Check-out</label>
+            <input type="date" id="search-out" />
+          </div>
+
+          <button id="search-btn" onclick="doSearch()">&#x1F50D; Search</button>
+
+        </div>
+      </div>
+    </section>
+
+
+    
+    <div class="filters" id="stays-section">
+      <span class="filter-label">Filter by:</span>
+      <button class="chip active" data-cat="All"       onclick="setFilter(this)">&#x1F3E0; All</button>
+      <button class="chip"        data-cat="Rooms"     onclick="setFilter(this)">&#x1F6CF; Rooms</button>
+      <button class="chip"        data-cat="Villas"    onclick="setFilter(this)">&#x1F3E1; Villas</button>
+      <button class="chip"        data-cat="Farmhouse" onclick="setFilter(this)">&#x1F33E; Farmhouse</button>
+      <button class="chip"        data-cat="Beach"     onclick="setFilter(this)">&#x1F3D6; Beach</button>
+      <button class="chip"        data-cat="Mountain"  onclick="setFilter(this)">&#x26F0; Mountain</button>
+    </div>
+
+
+    <div class="listings">
+
+      <div class="listings-header">
+        <h2>Available Stays</h2>
+        <span id="count-text"></span>
+      </div>
+
+      <div class="cards-grid" id="cards-grid"></div>
+
+      <div class="empty-msg hidden" id="empty-msg">
+        <div class="emoji">&#x1F3D5;</div>
+        <h3>No stays found</h3>
+        <p>Try a different location or filter.</p>
+      </div>
+
+    </div>
+
+  </main>
+
+
+  
+  <footer>
+    <p>&copy; 2025 <strong>Wanderlust</strong> &mdash; Made with &#10084;&#65039; for travellers</p>
+  </footer>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wanderlust — Login / Sign Up</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="toast"></div>
+
+
+ 
+  <header>
+    <div class="nav-wrap">
+
+      <a class="logo" href="index.html">Wanderlust</a>
+
+      <nav>
+        <a class="nav-btn" href="index.html">Home</a>
+        <a class="nav-btn" href="index.html#stays-section">Stays</a>
+        <a class="nav-btn hidden" id="nav-my-props" href="my-properties.html">My Properties</a>
+        <a class="nav-btn hidden" id="nav-my-bookings" href="my-bookings.html">My Bookings</a>
+      </nav>
+
+      <div class="nav-right">
+        <a class="btn outline small" id="btn-login"  href="login.html?mode=login">Login</a>
+        <a class="btn red    small"  id="btn-signup" href="login.html?mode=signup">Sign Up</a>
+
+        <button class="user-chip hidden" id="user-chip" onclick="toggleDropdown()">
+          <div class="avatar" id="avatar-letter">U</div>
+          <span id="user-name-chip">User</span>
+          <span>&#9662;</span>
+        </button>
+
+        <a class="btn red small hidden" id="btn-add-prop" href="add-property.html">
+          + List Property
+        </a>
+      </div>
+    </div>
+
+    <div class="dropdown hidden" id="user-dropdown">
+      <p id="dropdown-email" class="drop-email"></p>
+      <a class="drop-btn" href="my-properties.html">&#x1F4CB; My Properties</a>
+      <a class="drop-btn" href="my-bookings.html">&#x1F4C5; My Bookings</a>
+      <a class="drop-btn" href="add-property.html">&#x1F3E0; Add Property</a>
+      <button class="drop-btn danger" onclick="doLogout()">&#x1F6AA; Logout</button>
+    </div>
+  </header>
+
+
+  
+  <main>
+    <div class="auth-page">
+      <div class="auth-box">
+
+        <h2>Welcome to Wanderlust</h2>
+        <p class="subtitle">Login or create a free account to continue.</p>
+
+        <div class="tab-row">
+          <button class="tab active" id="tab-login"  onclick="showTab('login')">Login</button>
+          <button class="tab"        id="tab-signup" onclick="showTab('signup')">Sign Up</button>
+        </div>
+
+
+        <div id="login-form">
+
+          <div class="field">
+            <label>Email Address</label>
+            <input type="email" id="login-email" placeholder="you@email.com" />
+          </div>
+
+          <div class="field">
+            <label>Password</label>
+            <input type="password" id="login-pass" placeholder="Your password" />
+          </div>
+
+          <button class="btn red full" onclick="doLogin()">Login</button>
+
+          <p class="switch-text">
+            No account?
+            <a href="login.html?mode=signup" onclick="event.preventDefault(); showTab('signup')">Sign up free</a>
+          </p>
+
+        </div>
+
+
+        <div id="signup-form" class="hidden">
+
+          <div class="two-col">
+            <div class="field">
+              <label>First Name</label>
+              <input type="text" id="sig-fname" placeholder="John" />
+            </div>
+            <div class="field">
+              <label>Last Name</label>
+              <input type="text" id="sig-lname" placeholder="Doe" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Email Address</label>
+            <input type="email" id="sig-email" placeholder="you@email.com" />
+          </div>
+
+          <div class="field">
+            <label>Password</label>
+            <input type="password" id="sig-pass" placeholder="Min 6 characters" />
+          </div>
+
+          <button class="btn red full" onclick="doSignup()">Create Account</button>
+
+          <p class="switch-text">
+            Already have an account?
+            <a href="login.html?mode=login" onclick="event.preventDefault(); showTab('login')">Login</a>
+          </p>
+
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 <strong>Wanderlust</strong> &mdash; Made with &#10084;&#65039; for travellers</p>
+  </footer>
+
+
+  <script src="script.js"></script>
+
+  <script>
+    function showTab(tabName) {
+      var isLogin = (tabName === "login");
+
+      document.getElementById("tab-login").classList.toggle("active",  isLogin);
+      document.getElementById("tab-signup").classList.toggle("active", !isLogin);
+
+      document.getElementById("login-form").classList.toggle("hidden",  !isLogin);
+      document.getElementById("signup-form").classList.toggle("hidden", isLogin);
+    }
+
+    // Open the correct auth tab based on URL query: ?mode=login or ?mode=signup
+    var mode = new URLSearchParams(window.location.search).get("mode");
+    if (mode === "signup") {
+      showTab("signup");
+    } else {
+      showTab("login");
+    }
+  </script>
+
+</body>
+</html>
