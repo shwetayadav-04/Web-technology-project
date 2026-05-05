@@ -24,6 +24,42 @@ var defaultImages = {
 // ----------------------
 // Helper functions
 // ----------------------
+function parseEnv(text) {
+  var env = {};
+  text.split(/\r?\n/).forEach(function (line) {
+    var trimmed = line.trim();
+    if (!trimmed || trimmed.charAt(0) === "#") return;
+
+    var separatorIndex = trimmed.indexOf("=");
+    if (separatorIndex === -1) return;
+
+    var key = trimmed.slice(0, separatorIndex).trim();
+    var value = trimmed.slice(separatorIndex + 1).trim();
+
+    if (
+      (value.charAt(0) === '"' && value.charAt(value.length - 1) === '"') ||
+      (value.charAt(0) === "'" && value.charAt(value.length - 1) === "'")
+    ) {
+      value = value.slice(1, -1);
+    }
+
+    env[key] = value;
+  });
+  return env;
+}
+
+async function loadFrontendEnv() {
+  try {
+    var response = await fetch(".env", { cache: "no-store" });
+    if (!response.ok) return;
+
+    var env = parseEnv(await response.text());
+    API_URL = (env.API_URL || API_URL).replace(/\/+$/, "");
+  } catch (error) {
+    // Keep the local fallback when .env is unavailable, such as direct file open.
+  }
+}
+
 function getDefaultImage(category) {
   return defaultImages[category] || defaultImages["Rooms"];
 }
@@ -693,6 +729,7 @@ async function saveProp() {
 // Page initialization
 // ----------------------
 window.addEventListener("load", async function () {
+  await loadFrontendEnv();
   setupHeader();
 
   var page = window.location.pathname.split("/").pop();

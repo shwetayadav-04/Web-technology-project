@@ -52,6 +52,7 @@ wanderlust/
     server.js
     .env.example
   frontend/
+    .env
     add-property.html
     index.html
     login.html
@@ -87,6 +88,12 @@ Create a `.env` file inside `wanderlust/backend` using the values below:
 ```env
 MONGO_URI=mongodb://localhost:27017/wanderlust
 JWT_SECRET=your_jwt_secret_here
+```
+
+Create a `.env` file inside `wanderlust/frontend` using the backend API URL:
+
+```env
+API_URL=http://localhost:5000/api
 ```
 
 ## API Routes
